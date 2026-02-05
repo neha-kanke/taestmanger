@@ -1,0 +1,99 @@
+<h2>Employee form</h2>
+<!-- <mat-dialog-container> -->
+<mat-dialog-content>
+    <div class="row">
+        <div class="col12">
+            <form [formGroup]="empform" (ngSubmit)="onemp()">
+                <div class="row ">
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>firstname</mat-label>
+                            <input matInput placeholder="firstname*" required formControlName="firstname">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>lastname</mat-label>
+                            <input matInput placeholder="lastname*" required formControlName="lastname">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>email</mat-label>
+                            <input matInput placeholder="email*" required formControlName="email">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>contact</mat-label>
+                            <input matInput placeholder="contact*" required formControlName="contact">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row mb1">
+                    <div class="col-6 ">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Date of birth</mat-label>
+                            <input matInput [matDatepicker]="picker" formControlName="Dateofbirth" [(ngModel)]="selectedDate">
+                            <mat-hint>MM/DD/YYYY</mat-hint>
+                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Experience</mat-label>
+                            <input matInput placeholder="Experience*" required formControlName="Experience">
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="col12">
+                    <div>
+                        <label>Genders </label>
+                        <br>
+                        <mat-radio-group class="margin" formControlName="Genders">
+                            <mat-radio-button value="Male">Male</mat-radio-button>
+                            <mat-radio-button value="Female">Female</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Education</mat-label>
+                            <mat-select formControlName="Education" matNativeControl required>
+                                <mat-option value="10th pass">10th pass</mat-option>
+                                <mat-option value="12th pass">12th pass</mat-option>
+                                <mat-option value="Graudate">Graudate</mat-option>
+                                <mat-option value="post Graudate"> post Graudate</mat-option>
+                            </mat-select>
+                           
+                        </mat-form-field>
+                    </div>
+                    <div class="col-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Company</mat-label>
+                            <input matInput placeholder="Company*" required formControlName="Company">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <mat-dialog-actions  class="w-100">
+                    <button mat-raised-button color="warn" type="button" (click)="oncancel()"
+                        class="w-100"><span>cancel</span></button>
+                    <button mat-raised-button color="primary" type="submit" *ngIf="!iseditmode"
+                        class="w-100"><span>Save</span></button>
+                    <button mat-raised-button color="primary" *ngIf="iseditmode" type="button" class="w-100"
+                        (click)="onupdatemep()"><span>update</span></button>
+                </mat-dialog-actions>
+            </form>
+        </div>
+    </div>
+</mat-dialog-content>
+<!-- </mat-dialog-container> -->
+
+<form>
+    
+</form>
